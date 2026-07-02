@@ -1,0 +1,60 @@
+@import 'variables';
+@import 'mixins';
+
+.listening-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-xs $spacing-md;
+  border-radius: $radius-full;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  &.listening {
+    background-color: rgba($listening-color, 0.1);
+    color: darken($listening-color, 10%);
+
+    .indicator-dot {
+      background-color: $listening-color;
+      @include listening-pulse;
+    }
+  }
+
+  &.paused {
+    background-color: rgba($paused-color, 0.1);
+    color: darken($paused-color, 10%);
+
+    .indicator-dot {
+      background-color: $paused-color;
+    }
+  }
+
+  &.stopped,
+  &.idle {
+    background-color: rgba($idle-color, 0.1);
+    color: $text-secondary;
+
+    .indicator-dot {
+      background-color: $idle-color;
+    }
+  }
+
+  &.error {
+    background-color: rgba($error-state-color, 0.1);
+    color: darken($error-state-color, 10%);
+
+    .indicator-dot {
+      background-color: $error-state-color;
+    }
+  }
+}
+
+.indicator-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.indicator-text {
+  white-space: nowrap;
+}

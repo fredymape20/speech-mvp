@@ -1,0 +1,104 @@
+<div class="assistant-page">
+  <div class="container">
+    <!-- Error Display -->
+    @if (error()) {
+      <app-error-display [error]="error()!" (dismissed)="onErrorDismissed()"></app-error-display>
+    }
+
+    <!-- Browser Not Supported Warning -->
+    @if (!isBrowserSupported()) {
+      <div class="warning-banner">
+        <p>
+          ⚠️ Tu navegador no es compatible con el reconocimiento de voz. Por favor, usa Chrome o
+          Edge.
+        </p>
+      </div>
+    }
+
+    <!-- Microphone Permission Denied Warning -->
+    @if (isBrowserSupported() && !isMicrophonePermissionGranted() && browserSupportStatus()?.microphonePermissionStatus === 'denied') {
+      <div class="warning-banner permission-denied">
+        <p>
+          🎤 El acceso al micrófono ha sido denegado. Para usar esta aplicación:
+        </p>
+        <ol>
+          <li>Haz clic en el ícono de información (🔒) en la barra de direcciones</li>
+          <li>Busca "Micrófono" y permite el acceso</li>
+          <li>Recarga la página</li>
+        </ol>
+      </div>
+    }
+
+    <!-- Main Content -->
+    <div class="assistant-content">
+      <!-- Status Indicator -->
+      <div class="status-section">
+        <app-listening-indicator [status]="sessionStatus()"></app-listening-indicator>
+      </div>
+
+      <!-- Microphone Button -->
+      <div class="mic-section">
+        @if (isListening() || isPaused()) {
+          <app-mic-button
+            [isListening]="isListening()"
+            [isPaused]="isPaused()"
+            [disabled]="false"
+            (clicked)="isPaused() ? onResumeClicked() : onPauseClicked()"
+          ></app-mic-button>
+        } @else {
+          <div class="mic-wrapper" [attr.title]="micButtonTooltip()">
+            <app-mic-button
+              [isListening]="false"
+              [isPaused]="false"
+              [disabled]="!canStart()"
+              (clicked)="onStartClicked()"
+            ></app-mic-button>
+          </div>
+        }
+
+        <!-- Keyboard Shortcut Hint -->
+        <p class="shortcut-hint">
+          💡 Atajo de teclado: <kbd>{{ settings().keyboardShortcut }}</kbd>
+        </p>
+      </div>
+
+      <!-- Control Panel -->
+      <div class="controls-section">
+        <app-control-panel
+          [isListening]="isListening()"
+          [isPaused]="isPaused()"
+          [canPause]="canPause()"
+          [canResume]="canResume()"
+          [canStop]="canStop()"
+          [canClear]="canClear()"
+          [canSave]="canSave()"
+          [hasUnsavedEdits]="hasUnsavedEdits()"
+          (pauseClicked)="onPauseClicked()"
+          (resumeClicked)="onResumeClicked()"
+          (stopClicked)="onStopClicked()"
+          (clearClicked)="onClearClicked()"
+          (saveClicked)="onSaveClicked()"
+        ></app-control-panel>
+      </div>
+
+      <!-- Saving Indicator -->
+      @if (saving()) {
+        <div class="saving-indicator">
+          <span class="saving-spinner"></span>
+          <span class="saving-text">Guardando...</span>
+        </div>
+      }
+
+      <!-- Transcript Display -->
+      <div class="transcript-section">
+        <app-transcript-editor
+          [finalTranscript]="finalTranscript()"
+          [partialTranscript]="partialTranscript()"
+          [editableTranscript]="editableTranscript()"
+          [isEditable]="!isListening()"
+          (transcriptChanged)="onTranscriptEdited($event)"
+        ></app-transcript-editor>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,68 @@
+@import 'variables';
+@import 'mixins';
+
+.shortcut-config {
+  // Section styles already defined in settings.page.scss
+}
+
+.section-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.shortcut-content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.shortcut-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-md;
+  background-color: $bg-secondary;
+  border-radius: $radius-md;
+}
+
+.shortcut-label {
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  color: $text-primary;
+}
+
+.shortcut-key {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-xs $spacing-md;
+  background-color: white;
+  border: 2px solid $border-medium;
+  border-radius: $radius-sm;
+  font-family: $font-family-mono;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  box-shadow: 0 2px 0 $border-dark;
+}
+
+.shortcut-hint {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  margin: 0;
+}
+
+.future-feature {
+  padding: $spacing-md;
+  background-color: rgba($primary-color, 0.05);
+  border-radius: $radius-md;
+  text-align: center;
+}
+
+.future-hint {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  font-style: italic;
+  margin: 0;
+}

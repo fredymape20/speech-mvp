@@ -1,0 +1,24 @@
+@import 'variables';
+@import 'mixins';
+
+.mic-button {
+  @include mic-button;
+
+  &.listening {
+    background-color: $listening-color;
+
+    .mic-icon {
+      @include listening-pulse;
+    }
+  }
+
+  &.paused {
+    background-color: $paused-color;
+  }
+}
+
+.mic-icon {
+  width: 40px;
+  height: 40px;
+  color: white;
+}

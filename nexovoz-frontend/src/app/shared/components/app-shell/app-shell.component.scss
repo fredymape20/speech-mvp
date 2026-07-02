@@ -1,0 +1,61 @@
+@import 'variables';
+@import 'mixins';
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  background-color: $bg-primary;
+  border-bottom: 1px solid $border-light;
+  position: sticky;
+  top: 0;
+  z-index: $z-sticky;
+  box-shadow: $shadow-sm;
+}
+
+.nav {
+  @include flex-between;
+  padding: $spacing-md 0;
+}
+
+.logo h1 {
+  font-size: $font-size-xl;
+  color: $primary-color;
+  margin: 0;
+}
+
+.nav-links {
+  display: flex;
+  gap: $spacing-lg;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li a {
+    @include body-text;
+    color: $text-secondary;
+    text-decoration: none;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $radius-md;
+    transition: all $transition-fast;
+
+    &:hover {
+      background-color: $bg-secondary;
+      color: $text-primary;
+    }
+
+    &.active {
+      color: $primary-color;
+      background-color: rgba($primary-color, 0.1);
+      font-weight: $font-weight-medium;
+    }
+  }
+}
+
+.main {
+  flex: 1;
+  padding: $spacing-xl 0;
+}

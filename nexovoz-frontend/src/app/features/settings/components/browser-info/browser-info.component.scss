@@ -1,0 +1,134 @@
+@import 'variables';
+@import 'mixins';
+
+.browser-info {
+  background-color: white;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-sm;
+}
+
+.section-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-md;
+
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+
+  &.full-width {
+    grid-column: 1 / -1;
+  }
+}
+
+.info-label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-secondary;
+}
+
+.info-value {
+  font-size: $font-size-base;
+  color: $text-primary;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-md;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+
+  &.supported {
+    background-color: rgba($success-color, 0.1);
+    color: darken($success-color, 10%);
+  }
+
+  &.unsupported {
+    background-color: rgba($error-color, 0.1);
+    color: darken($error-color, 10%);
+  }
+}
+
+.status-icon {
+  font-size: $font-size-base;
+  font-weight: $font-weight-bold;
+
+  &.success {
+    color: $success-color;
+  }
+
+  &.error {
+    color: $error-color;
+  }
+
+  &.warning {
+    color: $warning-color;
+  }
+}
+
+.browser-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing-xs $spacing-md;
+  background-color: rgba($primary-color, 0.1);
+  color: $primary-color;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.help-text {
+  margin-top: $spacing-lg;
+  padding: $spacing-md;
+  border-radius: $radius-md;
+  border-left: 4px solid;
+
+  p {
+    margin: 0 0 $spacing-sm 0;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  ol {
+    margin: $spacing-sm 0 0 $spacing-md;
+    padding-left: $spacing-md;
+
+    li {
+      margin-bottom: $spacing-xs;
+    }
+  }
+
+  &.warning {
+    background-color: rgba($warning-color, 0.1);
+    border-color: $warning-color;
+    color: darken($warning-color, 15%);
+  }
+
+  &.error {
+    background-color: rgba($error-color, 0.1);
+    border-color: $error-color;
+    color: darken($error-color, 15%);
+  }
+}

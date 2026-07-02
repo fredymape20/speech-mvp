@@ -1,0 +1,22 @@
+@import 'variables';
+@import 'mixins';
+
+.action-toolbar {
+  display: flex;
+  gap: $spacing-sm;
+  align-items: center;
+}
+
+.action-button {
+  &.primary {
+    @include button-primary;
+  }
+
+  &.secondary {
+    @include button-secondary;
+  }
+
+  &.ghost {
+    @include button-ghost;
+  }
+}

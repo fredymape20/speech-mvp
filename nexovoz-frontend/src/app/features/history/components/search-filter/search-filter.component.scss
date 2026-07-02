@@ -1,0 +1,40 @@
+@import 'variables';
+@import 'mixins';
+
+.search-filter {
+  margin-bottom: $spacing-xl;
+}
+
+.search-box {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.search-input {
+  width: 100%;
+  padding: $spacing-md $spacing-lg $spacing-md $spacing-3xl;
+  border: 1px solid $border-light;
+  border-radius: $radius-lg;
+  font-size: $font-size-base;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+  }
+
+  &::placeholder {
+    color: $text-secondary;
+  }
+}
+
+.search-icon {
+  position: absolute;
+  left: $spacing-md;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 20px;
+  pointer-events: none;
+}

@@ -1,0 +1,84 @@
+@import 'variables';
+@import 'mixins';
+
+.segment-list {
+  @include card;
+}
+
+.section-title {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  margin-bottom: $spacing-lg;
+}
+
+.subsection-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  color: $text-primary;
+  margin: $spacing-xl 0 $spacing-md 0;
+}
+
+.transcript-container {
+  background-color: rgba($idle-color, 0.05);
+  border-radius: $radius-md;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-lg;
+}
+
+.transcript-text {
+  font-size: $font-size-base;
+  line-height: 1.8;
+  color: $text-primary;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.empty-transcript {
+  text-align: center;
+  color: $text-secondary;
+  padding: $spacing-xl 0;
+}
+
+.segments {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.segment {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: $spacing-md;
+  align-items: start;
+  padding: $spacing-sm;
+  border-radius: $radius-sm;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: rgba($idle-color, 0.05);
+  }
+}
+
+.timestamp {
+  font-size: $font-size-sm;
+  font-family: monospace;
+  color: $text-secondary;
+  white-space: nowrap;
+}
+
+.segment-text {
+  font-size: $font-size-base;
+  color: $text-primary;
+  line-height: 1.6;
+}
+
+.confidence {
+  font-size: $font-size-xs;
+  color: $text-secondary;
+  white-space: nowrap;
+
+  &.high {
+    color: $success-color;
+  }
+}

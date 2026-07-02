@@ -1,0 +1,92 @@
+@import 'variables';
+@import 'mixins';
+
+.transcript-editor {
+  @include card;
+  min-height: 400px;
+  max-height: 600px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.transcript-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-md;
+}
+
+.transcript-stats {
+  display: flex;
+  gap: $spacing-md;
+  padding: $spacing-sm $spacing-md;
+  background-color: $bg-secondary;
+  border-bottom: 1px solid $border-light;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+}
+
+.editable-transcript {
+  @include input-base;
+  min-height: 350px;
+  resize: vertical;
+  font-size: $transcript-font-size;
+  line-height: $line-height-relaxed;
+  border: none;
+  padding: 0;
+
+  &:focus {
+    box-shadow: none;
+  }
+}
+
+.read-only-transcript {
+  @include flex-column;
+  gap: $spacing-sm;
+}
+
+.final-text {
+  font-size: $transcript-font-size;
+  line-height: $line-height-relaxed;
+  color: $text-primary;
+  margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.partial-text {
+  font-size: $transcript-font-size;
+  line-height: $line-height-relaxed;
+  color: $text-secondary;
+  opacity: $partial-transcript-opacity;
+  margin: 0;
+  font-style: italic;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.empty-state {
+  @include flex-center;
+  @include flex-column;
+  height: 100%;
+  min-height: 400px;
+  gap: $spacing-md;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin: 0;
+}
+
+.empty-message {
+  @include body-text;
+  color: $text-disabled;
+  margin: 0;
+}

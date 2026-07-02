@@ -1,0 +1,104 @@
+@import 'variables';
+@import 'mixins';
+
+.session-card {
+  @include card;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.session-date {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+.session-status {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $radius-md;
+
+  &.listening {
+    background-color: rgba($listening-color, 0.1);
+    color: darken($listening-color, 10%);
+  }
+
+  &.paused {
+    background-color: rgba($paused-color, 0.1);
+    color: darken($paused-color, 10%);
+  }
+
+  &.stopped {
+    background-color: rgba($idle-color, 0.1);
+    color: $text-secondary;
+  }
+}
+
+.card-body {
+  margin-bottom: $spacing-md;
+  min-height: 60px;
+}
+
+.session-preview {
+  font-size: $font-size-base;
+  color: $text-primary;
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: $spacing-md;
+  border-top: 1px solid $border-light;
+}
+
+.session-stats {
+  display: flex;
+  gap: $spacing-md;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+.stat-icon {
+  font-size: $font-size-base;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: $spacing-xs;
+  border-radius: $radius-sm;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: rgba($error-color, 0.1);
+  }
+}

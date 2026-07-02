@@ -1,0 +1,23 @@
+@import 'variables';
+@import 'mixins';
+
+.status-badge {
+  @include status-badge($neutral-500);
+
+  &.listening {
+    @include status-badge($listening-color);
+  }
+
+  &.paused {
+    @include status-badge($paused-color);
+  }
+
+  &.stopped,
+  &.idle {
+    @include status-badge($idle-color);
+  }
+
+  &.error {
+    @include status-badge($error-state-color);
+  }
+}

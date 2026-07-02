@@ -1,0 +1,33 @@
+@import 'variables';
+@import 'mixins';
+
+.empty-state {
+  @include flex-center;
+  @include flex-column;
+  padding: $spacing-3xl;
+  text-align: center;
+  gap: $spacing-md;
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: $spacing-md;
+}
+
+.empty-title {
+  @include heading-3;
+  color: $text-secondary;
+  margin: 0;
+}
+
+.empty-message {
+  @include body-text;
+  color: $text-secondary;
+  max-width: 400px;
+  margin: 0;
+}
+
+.empty-action {
+  @include button-primary;
+  margin-top: $spacing-md;
+}

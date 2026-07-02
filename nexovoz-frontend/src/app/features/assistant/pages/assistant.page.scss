@@ -1,0 +1,137 @@
+@import 'variables';
+@import 'mixins';
+
+.assistant-page {
+  min-height: calc(100vh - 120px);
+}
+
+.warning-banner {
+  @include card;
+  background-color: rgba($warning-color, 0.1);
+  border-color: $warning-color;
+  margin-bottom: $spacing-xl;
+  text-align: center;
+
+  p {
+    margin: 0;
+    color: darken($warning-color, 10%);
+    font-weight: $font-weight-medium;
+  }
+
+  &.permission-denied {
+    text-align: left;
+
+    ol {
+      margin: $spacing-sm 0 0 $spacing-lg;
+      color: darken($warning-color, 10%);
+
+      li {
+        margin-bottom: $spacing-xs;
+      }
+    }
+  }
+}
+
+.assistant-content {
+  @include flex-column;
+  align-items: center;
+  gap: $spacing-xl;
+  padding: $spacing-2xl 0;
+}
+
+.status-section {
+  @include flex-center;
+}
+
+.mic-section {
+  @include flex-center;
+  flex-direction: column;
+  gap: $spacing-md;
+  margin: $spacing-xl 0;
+}
+
+.shortcut-hint {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  text-align: center;
+  margin: 0;
+
+  kbd {
+    display: inline-block;
+    padding: $spacing-xs $spacing-sm;
+    background-color: white;
+    border: 1px solid $border-medium;
+    border-radius: $radius-sm;
+    font-family: $font-family-mono;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $text-primary;
+    box-shadow: 0 1px 0 $border-dark;
+  }
+}
+
+.mic-wrapper {
+  position: relative;
+  display: inline-block;
+
+  &[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba($text-primary, 0.9);
+    color: white;
+    padding: $spacing-sm $spacing-md;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    white-space: normal;
+    max-width: 250px;
+    text-align: center;
+    z-index: 1000;
+    box-shadow: $shadow-md;
+  }
+}
+
+.controls-section {
+  @include flex-center;
+  width: 100%;
+  max-width: 600px;
+}
+
+.saving-indicator {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  background-color: rgba($primary-color, 0.1);
+  color: $primary-color;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+}
+
+.saving-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba($primary-color, 0.3);
+  border-top-color: $primary-color;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.saving-text {
+  white-space: nowrap;
+}
+
+.transcript-section {
+  width: 100%;
+  max-width: 800px;
+}

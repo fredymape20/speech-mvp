@@ -1,0 +1,71 @@
+@import 'variables';
+@import 'mixins';
+
+.session-header {
+  @include card;
+  margin-bottom: $spacing-xl;
+}
+
+.session-title {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $text-primary;
+  margin-bottom: $spacing-lg;
+}
+
+.metadata-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-md;
+
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.metadata-item {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-secondary;
+}
+
+.value {
+  font-size: $font-size-base;
+  color: $text-primary;
+
+  &.mono {
+    font-family: monospace;
+    font-size: $font-size-sm;
+  }
+
+  &.status {
+    display: inline-flex;
+    align-items: center;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $radius-md;
+    font-weight: $font-weight-medium;
+    width: fit-content;
+
+    &.listening {
+      background-color: rgba($listening-color, 0.1);
+      color: darken($listening-color, 10%);
+    }
+
+    &.paused {
+      background-color: rgba($paused-color, 0.1);
+      color: darken($paused-color, 10%);
+    }
+
+    &.stopped,
+    &.idle {
+      background-color: rgba($idle-color, 0.1);
+      color: $text-secondary;
+    }
+  }
+}

@@ -1,0 +1,64 @@
+@import 'variables';
+@import 'mixins';
+
+.error-display {
+  @include card;
+  background-color: rgba($error-color, 0.1);
+  border-color: $error-color;
+  padding: $spacing-md;
+  margin-bottom: $spacing-lg;
+
+  &.recoverable {
+    background-color: rgba($warning-color, 0.1);
+    border-color: $warning-color;
+  }
+}
+
+.error-content {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-md;
+}
+
+.error-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.error-message {
+  flex: 1;
+}
+
+.error-title {
+  @include heading-3;
+  font-size: $font-size-lg;
+  color: darken($error-color, 10%);
+  margin: 0 0 $spacing-xs 0;
+
+  .recoverable & {
+    color: darken($warning-color, 10%);
+  }
+}
+
+.error-description {
+  @include body-text;
+  color: $text-primary;
+  margin: 0;
+}
+
+.dismiss-btn {
+  @include button-ghost;
+  padding: $spacing-xs;
+  min-width: auto;
+  flex-shrink: 0;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    color: $text-secondary;
+  }
+
+  &:hover svg {
+    color: $text-primary;
+  }
+}

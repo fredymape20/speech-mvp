@@ -1,0 +1,64 @@
+@import 'variables';
+@import 'mixins';
+
+.export-options {
+  @include card;
+  margin-bottom: $spacing-xl;
+}
+
+.section-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.export-buttons {
+  display: flex;
+  gap: $spacing-md;
+  flex-wrap: wrap;
+  margin-bottom: $spacing-sm;
+}
+
+.export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-md $spacing-lg;
+  border: 2px solid $border-light;
+  border-radius: $radius-md;
+  background-color: white;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: $primary-color;
+    background-color: rgba($primary-color, 0.05);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .icon {
+    font-size: $font-size-xl;
+  }
+
+  &.txt .icon {
+    color: #4285F4;
+  }
+
+  &.json .icon {
+    color: #34A853;
+    font-family: monospace;
+  }
+}
+
+.export-hint {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  margin: 0;
+}

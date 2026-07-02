@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+out-tsc/
+.angular/
+
+# Coverage
+coverage/
+
+# Logs
+*.log
+
+# Testing
+/e2e/results/

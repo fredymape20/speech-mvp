@@ -1,0 +1,74 @@
+@import 'variables';
+@import 'mixins';
+
+.control-panel {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.control-btn {
+  @include button-base;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-md;
+  transition: all $transition-base;
+
+  &.pause {
+    background-color: $paused-color;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background-color: darken($paused-color, 8%);
+    }
+  }
+
+  &.resume {
+    background-color: $listening-color;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background-color: darken($listening-color, 8%);
+    }
+  }
+
+  &.stop {
+    background-color: $error-color;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background-color: darken($error-color, 8%);
+    }
+  }
+
+  &.save {
+    background-color: $primary-color;
+    color: white;
+
+    &:hover:not(:disabled) {
+      background-color: darken($primary-color, 8%);
+    }
+  }
+
+  &.clear {
+    background-color: transparent;
+    color: $text-secondary;
+    border: 1px solid $border-medium;
+
+    &:hover:not(:disabled) {
+      background-color: $bg-secondary;
+      color: $text-primary;
+    }
+  }
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+}

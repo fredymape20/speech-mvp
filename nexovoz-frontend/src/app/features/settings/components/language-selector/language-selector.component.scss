@@ -1,0 +1,45 @@
+@import 'variables';
+@import 'mixins';
+
+.language-selector {
+  // Section styles already defined in settings.page.scss
+}
+
+.section-title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  margin-bottom: $spacing-md;
+}
+
+.selector-content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.language-dropdown {
+  padding: $spacing-md;
+  border: 1px solid $border-light;
+  border-radius: $radius-md;
+  font-size: $font-size-base;
+  background-color: white;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: $border-medium;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+  }
+}
+
+.selector-hint {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  margin: 0;
+}

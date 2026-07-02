@@ -1,0 +1,46 @@
+@import 'variables';
+@import 'mixins';
+
+.transcript-panel {
+  @include card;
+  min-height: 300px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.transcript-content {
+  @include flex-column;
+  gap: $spacing-sm;
+}
+
+.final-transcript {
+  font-size: $transcript-font-size;
+  line-height: $line-height-relaxed;
+  color: $text-primary;
+  margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.partial-transcript {
+  font-size: $transcript-font-size;
+  line-height: $line-height-relaxed;
+  color: $text-secondary;
+  opacity: $partial-transcript-opacity;
+  margin: 0;
+  font-style: italic;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.empty-state {
+  @include flex-center;
+  height: 100%;
+  min-height: 300px;
+  color: $text-disabled;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
